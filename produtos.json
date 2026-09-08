@@ -808,6 +808,26 @@
             "foto": "assets/images/produtos/Toalha_de_mesa_oxford_redonda_140m_5.jpeg"
           }
         ]
+      },
+      {
+        "nome": "Toalha de Mesa Oxford 1,40 x 1,40m",
+        "preco": "R$ 35,50",
+        "tag": "",
+        "foto": "assets/images/produtos/Toalha_de_mesa_oxford_1_40m_1.jpeg",
+        "variantes": [
+          {
+            "cor": "Modelo 2",
+            "foto": "assets/images/produtos/Toalha_de_mesa_oxford_1_40m_2.jpeg"
+          },
+          {
+            "cor": "Modelo 3",
+            "foto": "assets/images/produtos/Toalha_de_mesa_oxford_1_40m_3.jpeg"
+          },
+          {
+            "cor": "Modelo 4",
+            "foto": "assets/images/produtos/Toalha_de_mesa_oxford_1_40m_4.jpeg"
+          }
+        ]
       }
     ]
   },
