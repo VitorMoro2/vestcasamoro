@@ -225,12 +225,23 @@
   background: #0c0407;
 }
 
+/* Poster estático: primeira coisa que aparece (mesma geometria do vídeo) */
+.hero-poster { z-index: 0; }
+
+/* Vídeo: entra em crossfade por cima do poster quando começa a tocar */
+.hero-video {
+  opacity: 0;
+  background: transparent;
+  transition: opacity .9s ease;
+}
+.hero-video.video-ready { opacity: 1; }
+
 #hero-cover {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: #0c0407;
-  transition: opacity .7s ease;
+  transition: opacity .35s ease;
   pointer-events: none;
 }
 #hero-cover.hidden-cover {

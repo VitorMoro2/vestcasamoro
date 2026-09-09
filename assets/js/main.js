@@ -135,7 +135,7 @@
                 return `
                 <div class="amb-card${pi >= INITIAL_LIMIT ? " amb-hidden" : ""}" data-product="${productData.replace(/"/g, "&quot;")}">
                   <div class="amb-card-media">
-                    <img id="${imgId}" src="${mainSrc}" alt="${p.nome}" onerror="this.src='${FALLBACK}'" />
+                    <img id="${imgId}" src="${mainSrc}" alt="${p.nome}" onerror="this.src='${FALLBACK}'" loading="lazy" decoding="async" />
                     ${p.tag ? `<span class="amb-card-tag">✦ ${p.tag}</span>` : ""}
                   </div>
                   ${varSection}
@@ -471,29 +471,65 @@
     );
   }
 
-  /* ---------- Vídeo hero: remove cobertura quando pronto ---------- */
-  const heroCover = document.getElementById("hero-cover");
-  const heroVideo = document.querySelector(".hero-bg-image");
-  if (heroCover && heroVideo) {
+  /* ---------- Hero: poster imediato + vídeo em segundo plano ---------- */
+  const heroCover  = document.getElementById("hero-cover");
+  const heroPoster = document.querySelector(".hero-poster");
+  const heroVideo  = document.querySelector(".hero-video");
+
+  // 1) A cobertura sai assim que o poster estiver pintado (não espera o vídeo)
+  if (heroCover) {
     let revealed = false;
     const revealHero = () => {
       if (revealed) return;
       revealed = true;
       heroCover.classList.add("hidden-cover");
     };
-    // loadedmetadata dispara assim que o browser conhece as dimensões do vídeo — muito mais rápido que canplay
-    if (heroVideo.readyState >= 1) {
-      setTimeout(revealHero, 80);
-    } else {
-      heroVideo.addEventListener("loadedmetadata", () => setTimeout(revealHero, 80), { once: true });
-      setTimeout(revealHero, 800); // fallback máximo de 800ms
+    if (heroPoster && heroPoster.complete) revealHero();
+    else if (heroPoster) heroPoster.addEventListener("load", revealHero, { once: true });
+    setTimeout(revealHero, 600); // segurança
+  }
+
+  // 2) O vídeo só começa a baixar depois que o resto da página carregou,
+  //    e é ignorado em conexões lentas / modo de economia de dados
+  if (heroVideo && heroVideo.dataset.src) {
+    const conn = navigator.connection || {};
+    const economizar = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || "");
+
+    if (!economizar) {
+      const startVideo = () => {
+        const mostrar = () => heroVideo.classList.add("video-ready");
+        if ("requestVideoFrameCallback" in heroVideo) {
+          heroVideo.requestVideoFrameCallback(mostrar);
+        } else {
+          heroVideo.addEventListener("playing", mostrar, { once: true });
+        }
+        heroVideo.src = heroVideo.dataset.src;
+        heroVideo.load();
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      const agendar = () =>
+        window.requestIdleCallback
+          ? requestIdleCallback(startVideo, { timeout: 2000 })
+          : setTimeout(startVideo, 200);
+      if (document.readyState === "complete") agendar();
+      else window.addEventListener("load", agendar, { once: true });
+
+      // Se o site abrir numa aba de fundo, o browser segura o vídeo pausado.
+      // Ao voltar para a aba, retoma (o poster fica visível até lá).
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && heroVideo.src && heroVideo.paused) {
+          const p = heroVideo.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      });
     }
   }
 
   /* ---------- Efeitos de rolagem (header, parallax, progresso) ---------- */
   const header          = document.getElementById("header");
   const heroEl          = document.getElementById("hero");
-  const heroImg         = document.querySelector(".hero-bg-image");
+  const heroLayers      = document.querySelectorAll(".hero-bg-image");
   const heroContent     = document.getElementById("hero-content");
   const scrollIndicator = document.getElementById("scroll-indicator");
   const progressBar     = document.getElementById("scroll-progress");
@@ -524,9 +560,10 @@
       const heroH = heroEl.offsetHeight;
       const p = Math.min(1, Math.max(0, y / heroH));
 
-      if (heroImg) {
+      if (heroLayers.length) {
         const shift = p * heroH * 0.18;
-        heroImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+        const t = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+        heroLayers.forEach((el) => { el.style.transform = t; });
       }
 
       if (heroContent) {
