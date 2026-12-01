@@ -63,18 +63,6 @@
         "foto": "assets/images/produtos/Tapete_Listra1.jpeg"
       },
       {
-        "nome": "Tapete Capri 1,50x2,00m",
-        "preco": "R$ 369,00",
-        "tag": "Exclusivo",
-        "foto": "assets/images/produtos/Tapete_Capre1.jpeg"
-      },
-      {
-        "nome": "Tapete Dubai 1,50x2,00m",
-        "preco": "R$ 369,00",
-        "tag": "Novo",
-        "foto": "assets/images/produtos/Tapete_Dunai1.jpeg"
-      },
-      {
         "nome": "Tapete Tear Xadrez 1,50x2,00m",
         "preco": "R$ 199,00",
         "tag": "",
@@ -251,6 +239,18 @@
         "preco": "R$ 23,90",
         "tag": "",
         "foto": "assets/images/produtos/Jarra_Quadrada_Sllek_1_2L.jpeg"
+      },
+      {
+        "nome": "Cortina Blackout Bouquetex, medida 3,00x2,30m",
+        "preco": "269,00",
+        "tag": "Novo",
+        "foto": "assets/images/produtos/Cortina_boukquetex.jpg",
+        "variantes": [
+          {
+            "cor": "Modelo 2",
+            "foto": "assets/images/produtos/WhatsApp_Image_2026-12-01_at_09.56.47.jpeg"
+          }
+        ]
       }
     ]
   },
