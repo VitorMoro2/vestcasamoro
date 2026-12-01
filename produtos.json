@@ -255,6 +255,38 @@
             "foto": "assets/images/produtos/Cortina_boukquetex_1.jpg"
           }
         ]
+      },
+      {
+        "nome": "Manta Colcha Casal 1,80 x 2,27m",
+        "preco": "85,00",
+        "tag": "Mais vendido",
+        "foto": "assets/images/produtos/Manta_para_sofa_casal_1.jpg",
+        "variantes": [
+          {
+            "cor": "Modelo 2",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_2.jpg"
+          },
+          {
+            "cor": "Modelo 3",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_3.jpg"
+          },
+          {
+            "cor": "Modelo 4",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_4.jpg"
+          },
+          {
+            "cor": "Modelo 5",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_5.jpg"
+          },
+          {
+            "cor": "Modelo 6",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_6.jpg"
+          },
+          {
+            "cor": "Modelo 7",
+            "foto": "assets/images/produtos/Manta_para_sofa_casal_7.jpg"
+          }
+        ]
       }
     ]
   },
