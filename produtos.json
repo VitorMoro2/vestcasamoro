@@ -1063,6 +1063,22 @@
             "foto": "assets/images/produtos/Tapete_linha6.jpeg"
           }
         ]
+      },
+      {
+        "nome": "Tapete Peludo Artesanal 0,90x1,50m",
+        "preco": "109.00",
+        "tag": "Novo",
+        "foto": "assets/images/produtos/Tapete_peludo_artesanal_1.jpg",
+        "variantes": [
+          {
+            "cor": "Modelo 2",
+            "foto": "assets/images/produtos/Tapete_peludo_artesanal_2.jpg"
+          },
+          {
+            "cor": "Modelo 3",
+            "foto": "assets/images/produtos/Tapete_peludo_artesanal_3.jpg"
+          }
+        ]
       }
     ]
   },
