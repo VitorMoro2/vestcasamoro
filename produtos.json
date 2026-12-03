@@ -419,13 +419,17 @@
       },
       {
         "nome": "Tapete Carrara 3 peças",
-        "preco": "R$ 175,00",
+        "preco": "R$ 179,00",
         "tag": "",
-        "foto": "assets/images/produtos/Tapete_dubai2.jpeg",
+        "foto": "assets/images/produtos/Tapete_carara_3pcs_2.jpeg",
         "variantes": [
           {
-            "cor": "Preto",
+            "cor": "Modelo 2",
             "foto": "assets/images/produtos/Tapete_carara_3pcs_preto.jpeg"
+          },
+          {
+            "cor": "Modelo 3",
+            "foto": "assets/images/produtos/Tapete_carara_3pcs_3.jpeg"
           }
         ]
       },
@@ -462,6 +466,14 @@
           {
             "cor": "Marron",
             "foto": "assets/images/produtos/Tapete_artes_o_3_pcs2.jpeg"
+          },
+          {
+            "cor": "Vermelho",
+            "foto": "assets/images/produtos/Tapete_artes_o_3_pcs4.jpeg"
+          },
+          {
+            "cor": "Vermelho",
+            "foto": "assets/images/produtos/Tapete_artes_o_3_pcs3.jpeg"
           }
         ]
       },
